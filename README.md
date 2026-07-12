@@ -1,6 +1,6 @@
-# Deephan Viyanni. J - Professional Portfolio
+# Deephan Viyanni. J - 3D Portfolio
 
-A modern, dynamic, and responsive personal portfolio website built with HTML5, CSS3, and vanilla JavaScript.
+A modern, dynamic, 3D portfolio website built with HTML5, CSS3, vanilla JavaScript, and Three.js.
 
 ## Live Demo
 
@@ -8,28 +8,30 @@ The portfolio is deployed and accessible at the URL provided by the deployment s
 
 ## Features
 
-- **Modern Design**: Clean, professional layout with gradient accents and smooth animations
-- **Dynamic Interactions**: 
+- **3D Design**: Three.js particle background, rotating 3D cube, 3D tilt cards, glassmorphism, and glow effects
+- **Dynamic Interactions**:
   - Typewriter effect showcasing multiple roles
-  - Scroll-triggered animations and reveals
+  - Scroll-triggered 3D animations and reveals
   - Animated skill progress bars
   - Interactive counter statistics
   - Tab-based skills categorization
-- **Dark/Light Mode**: Theme toggle with local storage persistence
+  - 3D card tilt and shine effects on hover
+  - Mouse-responsive 3D cube and particle scene
+- **Dark/Light Mode**: Theme toggle with local storage persistence and real-time 3D scene color updates
 - **Fully Responsive**: Optimized for desktop, tablet, and mobile devices
 - **Mobile Navigation**: Hamburger menu with smooth overlay
 - **Contact Form**: Client-side validation with simulated submission
 - **Smooth Scrolling**: Navigation links with offset for fixed header
 - **Accessibility**: Semantic HTML, ARIA labels, keyboard navigation support
-- **Performance**: No external framework dependencies, optimized CSS and JS
 
 ## Technologies Used
 
 - HTML5
-- CSS3 (Custom properties, Flexbox, Grid, Animations)
+- CSS3 (Custom properties, Flexbox, Grid, 3D transforms, Animations)
 - JavaScript (ES6+)
+- Three.js for 3D graphics
 - Font Awesome for icons
-- Google Fonts (Inter, Playfair Display)
+- Google Fonts (Inter, Space Grotesk)
 
 ## Project Structure
 

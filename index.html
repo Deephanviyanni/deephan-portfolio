@@ -3,26 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Deephan Viyanni. J - MBA Candidate | Web Developer | AI Enthusiast. Professional portfolio showcasing HR, Marketing, Logistics, and Technology expertise.">
+    <meta name="description" content="Deephan Viyanni. J - MBA Candidate | Web Developer | AI Enthusiast. Professional 3D portfolio showcasing HR, Marketing, Logistics, and Technology expertise.">
     <meta name="keywords" content="Deephan Viyanni, MBA, HR, Web Developer, AI, Portfolio, Supply Chain Management, Organizational Development">
     <meta name="author" content="Deephan Viyanni. J">
-    <meta property="og:title" content="Deephan Viyanni. J | Portfolio">
+    <meta property="og:title" content="Deephan Viyanni. J | 3D Portfolio">
     <meta property="og:description" content="MBA Candidate | Web Developer | AI Enthusiast">
     <meta property="og:type" content="website">
-    <title>Deephan Viyanni. J | Portfolio</title>
+    <title>Deephan Viyanni. J | 3D Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+    <!-- 3D Background Canvas -->
+    <canvas id="webgl-bg" class="webgl-bg"></canvas>
+
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="container nav-container">
             <a href="#" class="logo">
-                <span class="logo-text">Deephan</span>
-                <span class="logo-dot"></span>
+                <span class="logo-text" data-text="Deephan">Deephan</span>
             </a>
             
             <div class="nav-controls">
@@ -50,19 +52,16 @@
 
     <!-- Hero Section -->
     <section id="home" class="hero">
-        <div class="hero-bg">
-            <div class="gradient-orb orb-1"></div>
-            <div class="gradient-orb orb-2"></div>
-            <div class="gradient-orb orb-3"></div>
-        </div>
+        <div class="hero-particles" id="heroParticles"></div>
         <div class="container hero-container">
             <div class="hero-content">
-                <div class="hero-badge">
+                <div class="hero-badge" data-tilt>
                     <i class="fas fa-circle-check"></i>
                     <span>Available for opportunities</span>
                 </div>
                 <h1 class="hero-title">
-                    Hi, I'm <span class="text-gradient">Deephan Viyanni. J</span>
+                    <span class="title-line">Hi, I'm</span>
+                    <span class="title-name text-3d">Deephan Viyanni. J</span>
                 </h1>
                 <p class="hero-subtitle">
                     <span id="typewriter"></span><span class="cursor">|</span>
@@ -72,50 +71,62 @@
                     Passionate about organizational development, technology, and AI-driven business solutions.
                 </p>
                 <div class="hero-cta">
-                    <a href="#contact" class="btn btn-primary">
+                    <a href="#contact" class="btn btn-3d btn-primary">
                         <span>Get in Touch</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
-                    <a href="#experience" class="btn btn-secondary">
+                    <a href="#experience" class="btn btn-3d btn-secondary">
                         <span>View Experience</span>
                     </a>
                 </div>
                 <div class="hero-socials">
-                    <a href="https://www.linkedin.com/in/deephanviyanni-j" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/deephanviyanni-j" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-3d">
                         <i class="fab fa-linkedin-in"></i>
                     </a>
-                    <a href="mailto:deephanviyannij@gmail.com" aria-label="Email">
+                    <a href="mailto:deephanviyannij@gmail.com" aria-label="Email" class="social-3d">
                         <i class="fas fa-envelope"></i>
                     </a>
-                    <a href="https://github.com/Deephanviyanni" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <a href="https://github.com/Deephanviyanni" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-3d">
                         <i class="fab fa-github"></i>
                     </a>
                 </div>
             </div>
             <div class="hero-visual">
-                <div class="profile-card">
-                    <div class="profile-ring">
-                        <div class="profile-inner">
-                            <div class="profile-initials">DV</div>
+                <div class="cube-scene" id="cubeScene">
+                    <div class="cube">
+                        <div class="face front">
+                            <i class="fas fa-brain"></i>
+                            <span>AI</span>
+                        </div>
+                        <div class="face back">
+                            <i class="fas fa-code"></i>
+                            <span>Dev</span>
+                        </div>
+                        <div class="face right">
+                            <i class="fas fa-users"></i>
+                            <span>HR</span>
+                        </div>
+                        <div class="face left">
+                            <i class="fas fa-truck-fast"></i>
+                            <span>Logistics</span>
+                        </div>
+                        <div class="face top">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Business</span>
+                        </div>
+                        <div class="face bottom">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>MBA</span>
                         </div>
                     </div>
-                    <div class="floating-card card-1">
-                        <i class="fas fa-brain"></i>
-                        <span>AI Enthusiast</span>
-                    </div>
-                    <div class="floating-card card-2">
-                        <i class="fas fa-code"></i>
-                        <span>Web Developer</span>
-                    </div>
-                    <div class="floating-card card-3">
-                        <i class="fas fa-users"></i>
-                        <span>HR Professional</span>
-                    </div>
                 </div>
+                <div class="floating-orb orb-1"></div>
+                <div class="floating-orb orb-2"></div>
+                <div class="floating-orb orb-3"></div>
             </div>
         </div>
         <div class="scroll-indicator">
-            <div class="mouse">
+            <div class="mouse-3d">
                 <div class="wheel"></div>
             </div>
             <span>Scroll to explore</span>
@@ -127,11 +138,12 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">About Me</span>
-                <h2 class="section-title">Bridging Business & Technology</h2>
+                <h2 class="section-title text-3d">Bridging Business & Technology</h2>
                 <p class="section-subtitle">A unique blend of management expertise and technical skills</p>
             </div>
             <div class="about-grid">
-                <div class="about-card main-card">
+                <div class="about-card main-card" data-tilt>
+                    <div class="card-shine"></div>
                     <div class="card-icon">
                         <i class="fas fa-lightbulb"></i>
                     </div>
@@ -152,19 +164,19 @@
                     </p>
                 </div>
                 <div class="about-stats">
-                    <div class="stat-card">
+                    <div class="stat-card" data-tilt>
                         <div class="stat-number" data-count="2">0</div>
                         <div class="stat-label">Degrees</div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card" data-tilt>
                         <div class="stat-number" data-count="2">0</div>
                         <div class="stat-label">Internships</div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card" data-tilt>
                         <div class="stat-number" data-count="3">0</div>
                         <div class="stat-label">Top Skills</div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card" data-tilt>
                         <div class="stat-number" data-count="3">0</div>
                         <div class="stat-label">Certifications</div>
                     </div>
@@ -178,7 +190,7 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">Expertise</span>
-                <h2 class="section-title">Skills & Competencies</h2>
+                <h2 class="section-title text-3d">Skills & Competencies</h2>
                 <p class="section-subtitle">A combination of leadership, HR, supply chain, and technical abilities</p>
             </div>
             <div class="skills-tabs">
@@ -189,7 +201,8 @@
             <div class="skills-content">
                 <div class="tab-panel active" id="management">
                     <div class="skill-grid">
-                        <div class="skill-card">
+                        <div class="skill-card" data-tilt>
+                            <div class="card-shine"></div>
                             <div class="skill-header">
                                 <i class="fas fa-users-gear"></i>
                                 <h4>Organizational Leadership</h4>
@@ -199,7 +212,8 @@
                             </div>
                             <p>Leading teams, managing change, and driving organizational effectiveness.</p>
                         </div>
-                        <div class="skill-card">
+                        <div class="skill-card" data-tilt>
+                            <div class="card-shine"></div>
                             <div class="skill-header">
                                 <i class="fas fa-sitemap"></i>
                                 <h4>Organizational Development</h4>
@@ -209,7 +223,8 @@
                             </div>
                             <p>Improving processes, workforce dynamics, and operational structures.</p>
                         </div>
-                        <div class="skill-card">
+                        <div class="skill-card" data-tilt>
+                            <div class="card-shine"></div>
                             <div class="skill-header">
                                 <i class="fas fa-truck-fast"></i>
                                 <h4>Supply Chain Management</h4>
@@ -219,7 +234,8 @@
                             </div>
                             <p>End-to-end logistics, procurement, and operations optimization.</p>
                         </div>
-                        <div class="skill-card">
+                        <div class="skill-card" data-tilt>
+                            <div class="card-shine"></div>
                             <div class="skill-header">
                                 <i class="fas fa-project-diagram"></i>
                                 <h4>Project Management</h4>
@@ -229,7 +245,8 @@
                             </div>
                             <p>Planning, execution, and delivery of cross-functional initiatives.</p>
                         </div>
-                        <div class="skill-card">
+                        <div class="skill-card" data-tilt>
+                            <div class="card-shine"></div>
                             <div class="skill-header">
                                 <i class="fas fa-clipboard-list"></i>
                                 <h4>Logistics Management</h4>
@@ -239,7 +256,8 @@
                             </div>
                             <p>Distribution, inventory control, and transportation coordination.</p>
                         </div>
-                        <div class="skill-card">
+                        <div class="skill-card" data-tilt>
+                            <div class="card-shine"></div>
                             <div class="skill-header">
                                 <i class="fas fa-handshake"></i>
                                 <h4>Human Resources</h4>
@@ -253,7 +271,8 @@
                 </div>
                 <div class="tab-panel" id="technical">
                     <div class="skill-grid">
-                        <div class="skill-card">
+                        <div class="skill-card" data-tilt>
+                            <div class="card-shine"></div>
                             <div class="skill-header">
                                 <i class="fas fa-code"></i>
                                 <h4>Web Development</h4>
@@ -263,7 +282,8 @@
                             </div>
                             <p>HTML, CSS, JavaScript, and responsive website design.</p>
                         </div>
-                        <div class="skill-card">
+                        <div class="skill-card" data-tilt>
+                            <div class="card-shine"></div>
                             <div class="skill-header">
                                 <i class="fas fa-file-code"></i>
                                 <h4>XML Development</h4>
@@ -273,7 +293,8 @@
                             </div>
                             <p>XML structures, data formatting, and integration.</p>
                         </div>
-                        <div class="skill-card">
+                        <div class="skill-card" data-tilt>
+                            <div class="card-shine"></div>
                             <div class="skill-header">
                                 <i class="fas fa-robot"></i>
                                 <h4>AI & Technology</h4>
@@ -283,7 +304,8 @@
                             </div>
                             <p>AI applications, automation, and emerging tech trends.</p>
                         </div>
-                        <div class="skill-card">
+                        <div class="skill-card" data-tilt>
+                            <div class="card-shine"></div>
                             <div class="skill-header">
                                 <i class="fas fa-chart-pie"></i>
                                 <h4>Data Analysis</h4>
@@ -297,21 +319,24 @@
                 </div>
                 <div class="tab-panel" id="certifications">
                     <div class="cert-grid">
-                        <div class="cert-card">
+                        <div class="cert-card" data-tilt>
+                            <div class="card-shine"></div>
                             <div class="cert-icon">
                                 <i class="fas fa-certificate"></i>
                             </div>
                             <h4>Organizational Leadership in the Era of AI</h4>
                             <p>Modern leadership strategies leveraging artificial intelligence.</p>
                         </div>
-                        <div class="cert-card">
+                        <div class="cert-card" data-tilt>
+                            <div class="card-shine"></div>
                             <div class="cert-icon">
                                 <i class="fas fa-certificate"></i>
                             </div>
                             <h4>HR Foundations: Core Human Resources</h4>
                             <p>Fundamental HR principles and best practices.</p>
                         </div>
-                        <div class="cert-card">
+                        <div class="cert-card" data-tilt>
+                            <div class="card-shine"></div>
                             <div class="cert-icon">
                                 <i class="fas fa-certificate"></i>
                             </div>
@@ -329,15 +354,16 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">Career</span>
-                <h2 class="section-title">Experience</h2>
+                <h2 class="section-title text-3d">Experience</h2>
                 <p class="section-subtitle">Professional journey and practical exposure</p>
             </div>
             <div class="timeline">
-                <div class="timeline-item">
+                <div class="timeline-item" data-tilt>
                     <div class="timeline-marker">
                         <i class="fas fa-briefcase"></i>
                     </div>
                     <div class="timeline-content">
+                        <div class="card-shine"></div>
                         <div class="timeline-header">
                             <h3>Organizational Development Intern</h3>
                             <span class="timeline-badge current">Current</span>
@@ -354,11 +380,12 @@
                         </ul>
                     </div>
                 </div>
-                <div class="timeline-item">
+                <div class="timeline-item" data-tilt>
                     <div class="timeline-marker">
                         <i class="fas fa-code"></i>
                     </div>
                     <div class="timeline-content">
+                        <div class="card-shine"></div>
                         <div class="timeline-header">
                             <h3>XML Developer</h3>
                         </div>
@@ -383,11 +410,12 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">Academic</span>
-                <h2 class="section-title">Education</h2>
+                <h2 class="section-title text-3d">Education</h2>
                 <p class="section-subtitle">Educational background and qualifications</p>
             </div>
             <div class="edu-grid">
-                <div class="edu-card">
+                <div class="edu-card" data-tilt>
+                    <div class="card-shine"></div>
                     <div class="edu-icon">
                         <i class="fas fa-graduation-cap"></i>
                     </div>
@@ -401,7 +429,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="edu-card">
+                <div class="edu-card" data-tilt>
+                    <div class="card-shine"></div>
                     <div class="edu-icon">
                         <i class="fas fa-laptop-code"></i>
                     </div>
@@ -424,12 +453,13 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">Contact</span>
-                <h2 class="section-title">Let's Connect</h2>
+                <h2 class="section-title text-3d">Let's Connect</h2>
                 <p class="section-subtitle">Open to opportunities in HR, Marketing, Logistics, and Technology</p>
             </div>
             <div class="contact-grid">
                 <div class="contact-info">
-                    <div class="contact-card">
+                    <div class="contact-card" data-tilt>
+                        <div class="card-shine"></div>
                         <div class="contact-icon">
                             <i class="fas fa-envelope"></i>
                         </div>
@@ -438,7 +468,8 @@
                             <a href="mailto:deephanviyannij@gmail.com">deephanviyannij@gmail.com</a>
                         </div>
                     </div>
-                    <div class="contact-card">
+                    <div class="contact-card" data-tilt>
+                        <div class="card-shine"></div>
                         <div class="contact-icon">
                             <i class="fab fa-linkedin-in"></i>
                         </div>
@@ -447,7 +478,8 @@
                             <a href="https://www.linkedin.com/in/deephanviyanni-j" target="_blank" rel="noopener noreferrer">linkedin.com/in/deephanviyanni-j</a>
                         </div>
                     </div>
-                    <div class="contact-card">
+                    <div class="contact-card" data-tilt>
+                        <div class="card-shine"></div>
                         <div class="contact-icon">
                             <i class="fas fa-location-dot"></i>
                         </div>
@@ -457,7 +489,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="contact-form-wrapper">
+                <div class="contact-form-wrapper" data-tilt>
+                    <div class="card-shine"></div>
                     <form class="contact-form" id="contactForm">
                         <div class="form-group">
                             <label for="name">Name</label>
@@ -471,7 +504,7 @@
                             <label for="message">Message</label>
                             <textarea id="message" name="message" rows="4" placeholder="Your message" required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-full">
+                        <button type="submit" class="btn btn-3d btn-primary btn-full">
                             <span>Send Message</span>
                             <i class="fas fa-paper-plane"></i>
                         </button>
@@ -487,28 +520,29 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <span class="logo-text">Deephan</span>
+                    <span class="logo-text text-3d" data-text="Deephan">Deephan</span>
                     <p>MBA Candidate | Web Developer | AI Enthusiast</p>
                 </div>
                 <div class="footer-socials">
-                    <a href="https://www.linkedin.com/in/deephanviyanni-j" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/deephanviyanni-j" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-3d">
                         <i class="fab fa-linkedin-in"></i>
                     </a>
-                    <a href="mailto:deephanviyannij@gmail.com" aria-label="Email">
+                    <a href="mailto:deephanviyannij@gmail.com" aria-label="Email" class="social-3d">
                         <i class="fas fa-envelope"></i>
                     </a>
-                    <a href="https://github.com/Deephanviyanni" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <a href="https://github.com/Deephanviyanni" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-3d">
                         <i class="fab fa-github"></i>
                     </a>
                 </div>
             </div>
             <div class="footer-bottom">
                 <p>&copy; <span id="year"></span> Deephan Viyanni. J. All rights reserved.</p>
-                <p>Built with <i class="fas fa-heart"></i> and modern web technologies</p>
+                <p>Built with <i class="fas fa-heart"></i> and 3D web technologies</p>
             </div>
         </div>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="assets/js/script.js"></script>
 </body>
 </html>
